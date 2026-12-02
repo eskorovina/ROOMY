@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const { placeFurniture } = require("./placementAlgorithm");
 
 const app = express();
 app.use(cors());
@@ -14,16 +15,7 @@ app.get("/", (req, res) => {
 app.post("/api/placement", (req, res) => {
   const { room, furniture } = req.body;
 
-  console.log("Получена комната:", room);
-  console.log("Получена мебель:", furniture);
-
-  // Пока просто ставим всю мебель в один угол — это временная заглушка
-  const placements = furniture.map((item, index) => ({
-    furniture_id: item.id,
-    x: 10,
-    y: 10 + index * 50,
-    rotation: 0,
-  }));
+  const placements = placeFurniture(room, furniture, room.openings || []);
 
   res.json({ placements });
 });
